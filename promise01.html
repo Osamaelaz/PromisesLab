@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+        const products = [
+                { id: 1, name: "Laptop", price: 30000, stock: 5 },
+                { id: 2, name: "Phone", price: 15000, stock: 0 },
+                { id: 3, name: "Headphone", price: 2000, stock: 10 },
+                { id: 4, name: "Keyboard", price: 1000, stock: 3 }
+                ];
+        //1- Get all products ... use promise + setTimeout to return products after 2 seconds 
+        function getProducts() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(products);
+                }, 2000);
+            });
+        }
+        getProducts().then((allProducts) => {
+            console.log("Products:", allProducts);
+            return new Promise((resolve, reject) => {
+                resolve(allProducts);
+            });
+        })
+        //2- Filter available products (stock > 0) using then 
+        .then((allProducts) => {
+                let filteredProducts = allProducts.filter(product => product.stock > 0);
+                console.log("Products:", filteredProducts);
+                return new Promise((resolve, reject) => {
+                    resolve(filteredProducts);
+                });
+            })
+        //3- Calculate total price
+        .then((allProducts) => {
+                let totalPrice = allProducts.reduce((total, product) => total + product.price, 0);
+                console.log("Total Price:", totalPrice);
+                return new Promise((resolve, reject) => {
+                    resolve(totalPrice);
+                });
+            })
+        //4- Apply discount 10% ( reject if total < 5000 ) display final price
+        .then((totalPrice) => {
+                if (totalPrice >= 5000) {
+                    let discountedTotal = totalPrice * 0.9;
+                    console.log("Final Price after discount:", discountedTotal);
+                } else {
+                    console.log("Total price is less than 5000.");
+                }
+            }).catch((error) => {
+                console.log("Error:", error);
+            });
+
+            
+         
+    </script>
+</body>
+</html>
